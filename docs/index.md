@@ -1,30 +1,17 @@
 ---
-layout: home
 title: Squirrel
-titleTemplate: Reusable cloud-native .NET building blocks
 description: Reusable .NET libraries for cloud-native applications.
-hero:
-  name: Squirrel
-  text: Building blocks for cloud-native .NET
-  tagline: Composable libraries for messaging, persistence, observability, resilience, web APIs, and application infrastructure.
-  actions:
-    - theme: brand
-      text: Get started
-      link: /guide/quickstart
-    - theme: alt
-      text: Explore packages
-      link: /reference/packages
-features:
-  - icon: "01"
-    title: Compose by concern
-    details: Add only the libraries your service needs, from core abstractions to persistence and web infrastructure.
-  - icon: "02"
-    title: Built for .NET 10
-    details: Centralized package management, analyzers, modern hosting APIs, and cloud-native integrations.
-  - icon: "03"
-    title: Open and reusable
-    details: Source-first libraries published independently as Squirrel NuGet packages.
 ---
+
+# Squirrel
+
+Building blocks for cloud-native .NET. Composable libraries for messaging, persistence, observability, resilience, web APIs, and application infrastructure.
+
+- **Compose by concern**: add only the libraries your service needs, from core abstractions to persistence and web infrastructure.
+- **Built for .NET 10**: centralized package management, analyzers, modern hosting APIs, and cloud-native integrations.
+- **Open and reusable**: source-first libraries published independently as Squirrel NuGet packages.
+
+[Get started](/guide/quickstart) or [explore packages](/reference/packages).
 
 ## What is Squirrel?
 
