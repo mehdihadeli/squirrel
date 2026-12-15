@@ -1,0 +1,52 @@
+/* Squirrel palette: white + purple (light) and black + purple (dark). */
+:root {
+  --squirrel-purple: #7c3aed;
+  --squirrel-purple-soft: #c4b5fd;
+  --squirrel-selection: rgb(124 58 237 / 0.25);
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1c1230;
+}
+
+html.dark body {
+  background-color: #07050b;
+  color: #ede7fb;
+}
+
+a {
+  color: var(--squirrel-purple);
+}
+
+html.dark a {
+  color: var(--squirrel-purple-soft);
+}
+
+::selection {
+  background-color: var(--squirrel-selection);
+}
+
+:focus-visible {
+  outline: 2px solid var(--squirrel-purple);
+  outline-offset: 2px;
+}
+
+html.dark :focus-visible {
+  outline-color: var(--squirrel-purple-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

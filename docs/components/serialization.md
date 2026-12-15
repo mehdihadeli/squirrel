@@ -1,6 +1,6 @@
 # Squirrel.Serialization
 
-Message serialization registration for MemoryPack-based application messaging.
+MemoryPack serialization for application messages and the serializer abstractions.
 
 ## Install
 
@@ -15,4 +15,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddMemoryPackSerialization();
 ```
 
-Use the serialization contracts from `Squirrel.Abstractions` in messages shared between services. Add generated or explicitly registered MemoryPack formatters for custom types.
+| Parameter | Default | Purpose |
+| --- | --- | --- |
+| `configurator` | `null` | Optional configuration step for the serializer. |
+
+The registration replaces `ISerializer` and `IMessageSerializer` with MemoryPack implementations, registered as transient. The content type is `binary/memorypack`.
+
+The package has no options class. Add MemoryPack attributes or generated formatters to custom message types shared between services.

@@ -1,6 +1,6 @@
 # Squirrel.Persistence.EfCore.Postgres
 
-EF Core PostgreSQL persistence with repositories, unit of work, migrations, naming conventions, interceptors, and domain-event integration.
+EF Core PostgreSQL persistence with repositories, a unit of work, migrations, snake_case naming, and interceptors.
 
 ## Install
 
@@ -18,6 +18,44 @@ builder.AddPostgresDbContext<AppDbContext>(
     assembliesToScan: typeof(OrderRepository).Assembly);
 ```
 
-`AppDbContext` must implement the Squirrel EF Core facade and domain-event context contracts. The registration uses Npgsql, snake-case naming, retry-on-failure, audit/concurrency/soft-delete interceptors, and repository scanning.
+`AddPostgresDbContext` takes these parameters:
 
-For startup migrations use `AddMigration<AppDbContext>()` or the overload that supplies a database seeder.
+| Parameter | Default | Purpose |
+| --- | --- | --- |
+| `connectionStringName` | none | Aspire connection string name. When blank, `PostgresOptions:ConnectionString` is used. |
+| `migrationAssembly` | `null` | Assembly that contains EF Core migrations. |
+| `action` | `null` | Extra work on the host builder before the DbContext is registered. |
+| `dbContextBuilder` | `null` | Configures `DbContextOptionsBuilder`. |
+| `configurator` | `null` | Overrides `PostgresOptions` after binding. |
+| `assembliesToScan` | none | Assemblies scanned for repositories. |
+
+`TDbContext` must derive from `DbContext` and implement `IDbFacadeResolver` and `IDomainEventContext`.
+
+The registration sets the `Npgsql.EnableLegacyTimestampBehavior` switch, enables snake_case naming, retries failed connections (5 retries, 10 seconds apart), and adds audit, concurrency, and soft-delete interceptors.
+
+## Migrations
+
+```csharp
+builder.AddMigration<AppDbContext>();
+builder.AddMigration<AppDbContext, CatalogSeeder>();
+```
+
+`AddMigration<TContext>` applies migrations at startup. The `TDbSeeder` overload also runs a database seeder afterward.
+
+## Configuration
+
+`PostgresOptions` is bound from the `PostgresOptions` section. Environment variables use `__`, for example `PostgresOptions__ConnectionString`.
+
+| Property | Default | Purpose |
+| --- | --- | --- |
+| `ConnectionString` | none | PostgreSQL connection string, used when the named connection string is not set. |
+| `MigrationAssembly` | `null` | Migration assembly, as an alternative to the parameter. |
+| `UseInMemory` | `false` | Defined but not read by the package. |
+
+```json
+{
+  "PostgresOptions": {
+    "ConnectionString": "Host=localhost;Database=catalog;Username=postgres;Password=postgres"
+  }
+}
+```

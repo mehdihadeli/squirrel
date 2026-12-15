@@ -1,6 +1,6 @@
 # Squirrel.Security
 
-JWT and API-key authentication helpers for ASP.NET Core services.
+JWT bearer and API-key authentication for ASP.NET Core.
 
 ## Install
 
@@ -8,15 +8,55 @@ JWT and API-key authentication helpers for ASP.NET Core services.
 dotnet add package Squirrel.Security
 ```
 
-## JWT registration
+## JWT
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 builder.AddCustomJwtAuthentication(builder.Configuration);
+builder.Services.AddCustomJwtAuthorization();
 ```
 
-Configure the JWT options through the application's configuration and protect endpoints with standard ASP.NET Core authorization policies.
+| Method | Parameter | Purpose |
+| --- | --- | --- |
+| `AddCustomJwtAuthentication` | `configuration`, `configurator` (optional) | Binds `JwtOptions` and configures JWT bearer validation. Returns `AuthenticationBuilder`. |
+| `AddCustomJwtAuthorization` | `claimPolicies`, `rolePolicies`, `scheme` | Registers authorization policies from claim and role lists. |
 
 ## API keys
 
-Use the API-key registration extension when an internal or integration endpoint needs API-key authentication. Keep keys in a secret store and rotate them without changing application code.
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+builder.AddCustomApiKeyAuthentication();
+```
+
+Requests send the key in the `X-Api-Key` header. The registration adds the policies `OnlyCustomers`, `OnlyAdmins`, and `OnlyThirdParties`. Use `AddApiKeySupport` on an `AuthenticationBuilder` to attach the scheme to a custom pipeline.
+
+## Configuration
+
+`JwtOptions` is bound from the `JwtOptions` section. Environment variables use `__`, for example `JwtOptions__SecretKey`.
+
+| Property | Default | Purpose |
+| --- | --- | --- |
+| `SecretKey` | `null` | Signing key. Must be set. Store it in a secret store. |
+| `Issuer` | `null` | Expected token issuer. |
+| `Audience` | `null` | Expected token audience. |
+| `ValidIssuers` | empty | Additional accepted issuers. |
+| `ValidAudiences` | empty | Additional accepted audiences. |
+| `Authority` | `null` | Authority URL. |
+| `Algorithm` | `null` | Signing algorithm. |
+| `TokenLifeTimeSecond` | `300` | Token lifetime in seconds. |
+| `ClockSkew` | `5 minutes` | Allowed clock difference. |
+| `ValidateIssuer` | `true` | Validates the issuer. |
+| `ValidateAudience` | `true` | Validates the audience. |
+| `ValidateLifetime` | `true` | Validates expiry. |
+| `ValidateIssuerSigningKey` | `true` | Validates the signing key. |
+| `CheckRevokedAccessTokens` | `false` | Checks revoked access tokens. |
+
+```json
+{
+  "JwtOptions": {
+    "Issuer": "https://auth.example.com",
+    "Audience": "orders-api",
+    "TokenLifeTimeSecond": 900
+  }
+}
+```

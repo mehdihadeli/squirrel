@@ -1,6 +1,6 @@
 # Squirrel.Persistence.EfCore.AzureCosmosDB
 
-Package area for Azure Cosmos DB persistence integrations.
+Placeholder package. It is not implemented yet and contains no public API.
 
 ## Install
 
@@ -8,6 +8,4 @@ Package area for Azure Cosmos DB persistence integrations.
 dotnet add package Squirrel.Persistence.EfCore.AzureCosmosDB
 ```
 
-Use this adapter when a service stores its EF Core-backed data in Azure Cosmos DB. Keep Cosmos connection details in configuration or managed identity settings and add the package alongside the abstractions and core packages used by the service.
-
-Check the package release notes for the currently supported registration surface before production adoption.
+No registration method exists yet. For a relational store, use [Squirrel.Persistence.EfCore.Postgres](persistence-efcore-postgres.md). For a document store, use [Squirrel.Persistence.Mongo](persistence-mongo.md).

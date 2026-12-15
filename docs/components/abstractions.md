@@ -1,6 +1,6 @@
 # Squirrel.Abstractions
 
-Contracts shared by Squirrel applications and infrastructure adapters.
+Interfaces and value types shared by Squirrel applications and infrastructure adapters. It has no implementations, no extension methods, and no options.
 
 ## Install
 
@@ -8,9 +8,20 @@ Contracts shared by Squirrel applications and infrastructure adapters.
 dotnet add package Squirrel.Abstractions
 ```
 
-## Use it when
+## Register
 
-Use this package when an application needs Squirrel contracts without taking a dependency on concrete implementations. It contains domain entities, aggregates, commands, queries, events, message envelopes, repository contracts, paging models, serialization contracts, and web module contracts.
+This package has no registration method. Reference it from application code, then register the implementation from the package that provides it, for example `Squirrel.Core` or `Squirrel.Persistence.EfCore.Postgres`.
+
+## Contracts
+
+| Area | Contracts | Purpose |
+| --- | --- | --- |
+| Messaging | `IMessage`, `IIntegrationEvent`, `IAsyncCommand` | Marker contracts for events and asynchronous commands. |
+| Queries | `IQuery<TResponse>` | Read requests that return a typed response. |
+| Caching | `ICacheQuery<TRequest, TResponse>`, `IInvalidateCacheRequest<TRequest, TResponse>` | Cacheable queries and cache invalidation requests. |
+| Event bus | `IExternalEventBus` | Publishes integration events without a transport dependency. |
+| Serialization | `ISerializer`, `IMessageSerializer` | Serialization contracts implemented by serialization packages. |
+| Persistence | `IMongoDbContext` | Context contract used by the MongoDB integration. |
 
 ## Example
 
@@ -23,4 +34,4 @@ public sealed class GetOrder : IQuery<OrderDetails>
 }
 ```
 
-Implement these contracts in application code, then add the package that provides the required infrastructure implementation.
+Referencing only this package keeps domain and application code free of infrastructure dependencies.

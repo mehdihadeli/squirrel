@@ -1,6 +1,6 @@
 # Squirrel.Persistence.EfCore.AzurePostgres
 
-Azure PostgreSQL package area for EF Core persistence.
+Placeholder package. It is not implemented yet and contains no public API.
 
 ## Install
 
@@ -8,6 +8,6 @@ Azure PostgreSQL package area for EF Core persistence.
 dotnet add package Squirrel.Persistence.EfCore.AzurePostgres
 ```
 
-Use this package when the deployment target is Azure Database for PostgreSQL and the service needs Azure-specific persistence configuration. Pair it with `Squirrel.Persistence.EfCore.Postgres` for the shared DbContext, repository, unit-of-work, and migration conventions.
+## Use PostgreSQL instead
 
-> This package is currently a placeholder in the repository. The PostgreSQL implementation is provided by `Squirrel.Persistence.EfCore.Postgres`.
+Use [Squirrel.Persistence.EfCore.Postgres](persistence-efcore-postgres.md) for Azure Database for PostgreSQL. Set the connection string in `PostgresOptions__ConnectionString` or pass a named connection string to `AddPostgresDbContext`.

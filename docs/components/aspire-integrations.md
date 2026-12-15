@@ -1,6 +1,6 @@
 # Squirrel.AspireIntegrations
 
-.NET Aspire AppHost resources for local and containerized development infrastructure.
+AppHost-side extensions that add local infrastructure resources (databases, caches, brokers, and observability tools) to a .NET Aspire application.
 
 ## Install
 
@@ -8,7 +8,7 @@
 dotnet add package Squirrel.AspireIntegrations
 ```
 
-## Example
+## Register
 
 ```csharp
 var builder = DistributedApplication.CreateBuilder(args);
@@ -21,6 +21,17 @@ var jaeger = builder.AddAspireJaeger("traces");
 builder.Build().Run();
 ```
 
-The package includes resources for PostgreSQL, MongoDB, Redis, RabbitMQ, EventStoreDB, Elasticsearch, Grafana, Jaeger, Loki, Prometheus, Tempo, Zipkin, Kibana, OpenTelemetry Collector, and HealthChecks UI. Resource extensions also support data volumes, bind mounts, provisioning files, and project references.
+These extensions run on `IDistributedApplicationBuilder` in the AppHost project. They have no options classes.
 
-Use it from an Aspire AppHost and keep production infrastructure configuration separate from local orchestration.
+## Resources
+
+| Category | Extensions |
+| --- | --- |
+| Databases | `AddAspireMongoDB`, `AddAspirePostgres`, `AddAspirePostgresDatabase`, `AddAspireEventStore` |
+| Caching | `AddAspireRedis` |
+| Messaging | `AddAspireRabbitmq` |
+| Observability | `AddAspireDashboard`, `AddAspireElasticsearch`, `AddAspireGrafana`, `AddAspirePrometheus`, `AddAspireLoki`, `AddAspireTempo`, `AddAspireJaeger`, `AddAspireZipkin`, `AddAspireKibana`, `AddAspireOpenTelemetryCollector` |
+| Health | `AddHealthChecksUI` |
+| Tooling | `WithSwaggerUI` |
+
+Use these resources only for local development and containerized test environments. Keep production infrastructure configuration separate from the AppHost.
