@@ -1,8 +1,39 @@
-/* Squirrel palette: white + purple (light) and black + purple (dark). */
+/* Forest teal and acorn-warm neutrals, light and dark. */
 :root {
-  --squirrel-purple: #7c3aed;
-  --squirrel-purple-soft: #c4b5fd;
-  --squirrel-selection: rgb(124 58 237 / 0.25);
+  --squirrel-purple: #0f766e;
+  --squirrel-purple-soft: #5eead4;
+  --squirrel-fill: #0d9488;
+  --on-accent: #ffffff;
+  --squirrel-selection: #ccfbf1;
+  --squirrel-glow: rgb(13 148 136 / 0.3);
+  --squirrel-border: #cfe2dc;
+  --squirrel-card: #eff7f4;
+  --squirrel-page-bg: #f8fbf9;
+  --squirrel-page-text: #1b2a27;
+  --squirrel-nav-bg: rgb(248 251 249 / 0.86);
+  --squirrel-nav-link: #4d6360;
+  --squirrel-nav-hover: #0f766e;
+  --squirrel-search-bg: #eaf4f0;
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, Consolas, monospace;
+}
+
+html.dark {
+  --squirrel-purple: #5eead4;
+  --squirrel-purple-soft: #99f6e4;
+  --squirrel-fill: #2dd4bf;
+  --on-accent: #07140f;
+  --squirrel-selection: #134e4a;
+  --squirrel-glow: rgb(45 212 191 / 0.25);
+  --squirrel-border: #1f4a44;
+  --squirrel-card: rgb(153 246 228 / 0.05);
+  --squirrel-page-bg: #0a1412;
+  --squirrel-page-text: #dfeeea;
+  --squirrel-nav-bg: rgb(10 20 18 / 0.86);
+  --squirrel-nav-link: #9cbcb6;
+  --squirrel-nav-hover: #99f6e4;
+  --squirrel-search-bg: rgb(153 246 228 / 0.06);
 }
 
 html {
@@ -14,13 +45,21 @@ html.dark {
 }
 
 body {
-  background-color: #ffffff;
-  color: #1c1230;
+  background-color: var(--squirrel-page-bg);
+  color: var(--squirrel-page-text);
+  font-family: var(--font-body);
 }
 
-html.dark body {
-  background-color: #07050b;
-  color: #ede7fb;
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
 }
 
 a {
@@ -35,6 +74,40 @@ html.dark a {
   background-color: var(--squirrel-selection);
 }
 
+/* Navbar: neutral links, accent on hover, brand logo in page text. */
+.nextra-navbar-blur {
+  background-color: var(--squirrel-nav-bg) !important;
+  border-bottom-color: var(--squirrel-border) !important;
+}
+
+.nextra-navbar a:not([aria-label='Home page']) {
+  color: var(--squirrel-nav-link);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.nextra-navbar a:not([aria-label='Home page']):hover {
+  color: var(--squirrel-nav-hover);
+}
+
+.nextra-navbar a[aria-label='Home page'] {
+  color: var(--squirrel-page-text);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+
+.nextra-navbar input {
+  background-color: var(--squirrel-search-bg) !important;
+  border-color: var(--squirrel-border) !important;
+  color: var(--squirrel-page-text);
+}
+
+.nextra-navbar input::placeholder {
+  color: var(--squirrel-nav-link);
+}
+
 :focus-visible {
   outline: 2px solid var(--squirrel-purple);
   outline-offset: 2px;
@@ -42,6 +115,257 @@ html.dark a {
 
 html.dark :focus-visible {
   outline-color: var(--squirrel-purple-soft);
+}
+
+/* Docs chrome: neutral navigation, purple only for the active item. */
+.nextra-sidebar a,
+.nextra-toc a,
+.nextra-breadcrumb a {
+  color: var(--squirrel-nav-link);
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.nextra-sidebar a:hover,
+.nextra-toc a:hover {
+  color: var(--squirrel-nav-hover);
+}
+
+.nextra-sidebar a[aria-current='page'],
+.nextra-sidebar a.active {
+  color: var(--squirrel-purple);
+  font-weight: 600;
+  background-color: var(--squirrel-selection);
+  border-radius: 8px;
+}
+
+html.dark .nextra-sidebar a[aria-current='page'],
+html.dark .nextra-sidebar a.active {
+  color: var(--squirrel-purple-soft);
+}
+
+.nextra-sidebar-container {
+  border-right-color: var(--squirrel-border) !important;
+}
+
+.nextra-content h1 {
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.nextra-content h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--squirrel-border);
+}
+
+.nextra-content h3 {
+  margin-top: 2rem;
+}
+
+.nextra-content :not(pre) > code {
+  padding: 0.12em 0.38em;
+  border-radius: 6px;
+  background-color: var(--squirrel-card);
+  color: var(--squirrel-purple);
+  font-size: 0.875em;
+}
+
+html.dark .nextra-content :not(pre) > code {
+  color: var(--squirrel-purple-soft);
+}
+
+.nextra-content pre {
+  border: 1px solid var(--squirrel-border);
+  border-radius: 12px;
+  background-color: var(--squirrel-card) !important;
+  box-shadow: none;
+}
+
+.nextra-content table {
+  border: 1px solid var(--squirrel-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.nextra-content th {
+  background-color: var(--squirrel-card);
+  font-weight: 600;
+}
+
+.nextra-content th,
+.nextra-content td {
+  border-color: var(--squirrel-border) !important;
+}
+
+.nextra-callout {
+  border-color: var(--squirrel-border) !important;
+  border-left: 3px solid var(--squirrel-purple) !important;
+  border-radius: 10px;
+  background-color: var(--squirrel-card) !important;
+}
+
+.sq-landing {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+.sq-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 3rem 0 2.5rem;
+}
+
+.sq-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--squirrel-purple);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sq-eyebrow img,
+.sq-brand img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+
+.sq-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+html.dark .sq-eyebrow {
+  color: var(--squirrel-purple-soft);
+}
+
+.sq-hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.sq-lead {
+  max-width: 36rem;
+  margin: 0 0 1.75rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.sq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sq-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: var(--squirrel-fill);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sq-button:hover {
+  color: var(--on-accent);
+  filter: brightness(1.08);
+  text-decoration: none;
+}
+
+/* Outranks the generic html.dark a rule, which would set the label to the fill color. */
+html.dark a.sq-button,
+html.dark a.sq-button:hover {
+  color: var(--on-accent);
+}
+
+.sq-button-ghost {
+  background: transparent;
+  color: var(--squirrel-purple);
+  box-shadow: inset 0 0 0 1px var(--squirrel-purple);
+}
+
+.sq-button-ghost:hover {
+  color: var(--squirrel-purple);
+}
+
+html.dark .sq-button-ghost,
+html.dark .sq-button-ghost:hover {
+  color: var(--squirrel-purple-soft);
+  box-shadow: inset 0 0 0 1px var(--squirrel-purple-soft);
+}
+
+.sq-hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.sq-hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 10% 5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--squirrel-glow), transparent);
+  filter: blur(20px);
+}
+
+.sq-hero-visual img {
+  position: relative;
+  width: min(100%, 300px);
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+html.dark .sq-hero-visual img {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 0 24px rgb(45 212 191 / 0.25));
+}
+
+.sq-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.sq-card {
+  padding: 1.25rem;
+  border: 1px solid var(--squirrel-border);
+  border-radius: 14px;
+  background: var(--squirrel-card);
+}
+
+.sq-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.sq-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 800px) {
+  .sq-hero,
+  .sq-features {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

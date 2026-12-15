@@ -7,8 +7,21 @@ export const repositoryUrl = 'https://github.com/mehdihadeli/squirrel'
  */
 export const sectionTitles = {
   guide: 'Guide',
-  reference: 'Reference',
-  components: 'Components'
+  tutorials: 'Tutorials'
+}
+
+/**
+ * Sidebar group headings, keyed by the route of the first entry in each group.
+ * A heading is emitted immediately before that entry in its folder's sidebar.
+ */
+export const sidebarGroups = {
+  'guide/quickstart': 'Getting started',
+  'guide/modules/abstractions': 'Foundations',
+  'guide/modules/web': 'Platform',
+  'guide/modules/wolverine': 'Messaging and persistence',
+  'guide/modules/opentelemetry': 'Observability and infrastructure',
+  'tutorials/first-service': 'Start here',
+  'tutorials/query-caching': 'Go further'
 }
 
 /**
@@ -22,31 +35,38 @@ export const pages = [
   { source: 'guide/architecture.md', title: 'Architecture' },
   { source: 'guide/development.md', title: 'Development' },
   { source: 'guide/versioning.md', title: 'Versioning and releases' },
-  { source: 'reference/packages.md', title: 'Packages' },
-  { source: 'components/abstractions.md', title: 'Abstractions' },
-  { source: 'components/core.md', title: 'Core' },
-  { source: 'components/web.md', title: 'Web' },
-  { source: 'components/security.md', title: 'Security' },
-  { source: 'components/health-check.md', title: 'Health checks' },
-  { source: 'components/resiliency.md', title: 'Resiliency' },
-  { source: 'components/email.md', title: 'Email' },
-  { source: 'components/validation.md', title: 'Validation' },
-  { source: 'components/caching.md', title: 'Caching' },
-  { source: 'components/caching-azure-redis.md', title: 'Azure Redis caching' },
-  { source: 'components/serialization.md', title: 'Serialization' },
-  { source: 'components/wolverine.md', title: 'Wolverine' },
-  { source: 'components/wolverine-inmemory.md', title: 'Wolverine InMemory' },
-  { source: 'components/persistence-efcore-postgres.md', title: 'EF Core PostgreSQL' },
-  { source: 'components/persistence-efcore-azure-postgres.md', title: 'Azure PostgreSQL' },
-  { source: 'components/persistence-efcore-azure-cosmosdb.md', title: 'Azure Cosmos DB' },
-  { source: 'components/persistence-mongo.md', title: 'MongoDB' },
-  { source: 'components/persistence-marten.md', title: 'Marten' },
-  { source: 'components/persistence-eventstoredb.md', title: 'EventStoreDB' },
-  { source: 'components/resiliency.md', title: 'Resiliency' },
-  { source: 'components/opentelemetry.md', title: 'OpenTelemetry' },
-  { source: 'components/openapi.md', title: 'OpenAPI' },
-  { source: 'components/serilog-logging.md', title: 'Serilog logging' },
-  { source: 'components/aspire-integrations.md', title: 'Aspire integrations' }
+  { source: 'guide/packages.md', title: 'Packages' },
+  { source: 'guide/modules/abstractions/index.md', title: 'Abstractions' },
+  { source: 'guide/modules/core/index.md', title: 'Core' },
+  { source: 'guide/modules/web/index.md', title: 'Web' },
+  { source: 'guide/modules/security/index.md', title: 'Security' },
+  { source: 'guide/modules/health-check/index.md', title: 'Health checks' },
+  { source: 'guide/modules/resiliency/index.md', title: 'Resiliency' },
+  { source: 'guide/modules/email/index.md', title: 'Email' },
+  { source: 'guide/modules/validation/index.md', title: 'Validation' },
+  { source: 'guide/modules/wolverine/index.md', title: 'Wolverine' },
+  { source: 'guide/modules/wolverine-inmemory/index.md', title: 'Wolverine InMemory' },
+  { source: 'guide/modules/persistence-efcore-postgres/index.md', title: 'EF Core PostgreSQL' },
+  { source: 'guide/modules/persistence-efcore-azure-postgres/index.md', title: 'Azure PostgreSQL' },
+  { source: 'guide/modules/persistence-efcore-azure-cosmosdb/index.md', title: 'Azure Cosmos DB' },
+  { source: 'guide/modules/persistence-mongo/index.md', title: 'MongoDB' },
+  { source: 'guide/modules/persistence-marten/index.md', title: 'Marten' },
+  { source: 'guide/modules/persistence-eventstoredb/index.md', title: 'EventStoreDB' },
+  { source: 'guide/modules/opentelemetry/index.md', title: 'OpenTelemetry' },
+  { source: 'guide/modules/openapi/index.md', title: 'OpenAPI' },
+  { source: 'guide/modules/serilog-logging/index.md', title: 'Serilog logging' },
+  { source: 'guide/modules/caching/index.md', title: 'Caching' },
+  { source: 'guide/modules/caching/configuration.md', title: 'Configuration' },
+  { source: 'guide/modules/caching/query-caching.md', title: 'Query caching' },
+  { source: 'guide/modules/caching/invalidation.md', title: 'Invalidation' },
+  { source: 'guide/modules/caching/redis-pubsub.md', title: 'Redis pub/sub' },
+  { source: 'guide/modules/caching-azure-redis/index.md', title: 'Azure Redis caching' },
+  { source: 'guide/modules/serialization/index.md', title: 'Serialization' },
+  { source: 'guide/modules/aspire-integrations/index.md', title: 'Aspire integrations' },
+  { source: 'tutorials/index.md', title: 'Overview' },
+  { source: 'tutorials/first-service.md', title: 'Build your first service' },
+  { source: 'tutorials/query-caching.md', title: 'Cache a query' },
+  { source: 'tutorials/local-messaging.md', title: 'Handle events locally' }
 ]
 
 export const basePath = process.env.GITHUB_ACTIONS

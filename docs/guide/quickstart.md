@@ -40,7 +40,7 @@ app.MapDefaultHealthChecks();
 app.Run();
 ```
 
-Continue with the [package reference](../reference/packages) to choose a persistence, messaging, security, or local infrastructure adapter.
+Continue with the [packages](/guide/packages) page to choose a persistence, messaging, security, or local infrastructure adapter.
 
 Package versions are released together and follow the repository version calculated by Nerdbank.GitVersioning.
 

@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { pages, sectionTitles } from './config.mjs'
+import { pages, sectionTitles, sidebarGroups } from './config.mjs'
 
 const docsRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const contentRoot = path.join(docsRoot, 'content')
@@ -34,6 +34,17 @@ function firstHeading(body) {
 
 const titleCase = (value) => value.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
 
+// Overview is a full-width landing page: no sidebar, TOC, breadcrumb or pagination.
+const landingTheme = {
+  layout: 'full',
+  sidebar: false,
+  toc: false,
+  breadcrumb: false,
+  pagination: false,
+  timestamp: false,
+  copyPage: false
+}
+
 const available = await collectMarkdown(docsRoot)
 const listed = new Set(pages.map((page) => page.source))
 for (const page of pages) {
@@ -42,6 +53,15 @@ for (const page of pages) {
   }
 }
 const ordered = [...pages, ...available.filter((file) => !listed.has(file)).sort().map((source) => ({ source }))]
+
+// A folder holding only an index page is emitted as a flat page; the URL is unchanged.
+const routeOf = (source) => source.replace(/\.md$/, '')
+const allRoutes = ordered.map((page) => routeOf(page.source))
+const outputRoute = (route) => {
+  if (!route.endsWith('/index')) return route
+  const folder = route.slice(0, -'/index'.length)
+  return allRoutes.some((other) => other !== route && other.startsWith(`${folder}/`)) ? route : folder
+}
 
 await rm(contentRoot, { recursive: true, force: true })
 await mkdir(contentRoot, { recursive: true })
@@ -58,7 +78,7 @@ for (const page of ordered) {
   const markdown = await readFile(path.join(docsRoot, page.source), 'utf8')
   const body = stripFrontmatter(markdown)
   const title = page.title ?? firstHeading(body) ?? titleCase(path.basename(page.source, '.md'))
-  const route = page.source.replace(/\.md$/, '')
+  const route = outputRoute(routeOf(page.source))
   const output = path.join(contentRoot, `${route}.mdx`)
 
   await mkdir(path.dirname(output), { recursive: true })
@@ -68,8 +88,10 @@ for (const page of ordered) {
   segments.forEach((segment, index) => {
     const directory = segments.slice(0, index).join('/')
     const isLeaf = index === segments.length - 1
+    const group = sidebarGroups[segments.slice(0, index + 1).join('/')]
+    if (group) addMeta(directory, `---${group}`, { type: 'separator', title: group })
     if (isLeaf) {
-      const value = route === 'index' ? { title, display: 'hidden' } : title
+      const value = route === 'index' ? { title, display: 'hidden', theme: landingTheme } : title
       addMeta(directory, segment, value)
     } else {
       const sectionTitle = sectionTitles[segment] ?? titleCase(segment)
