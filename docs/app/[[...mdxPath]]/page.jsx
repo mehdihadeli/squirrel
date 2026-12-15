@@ -1,5 +1,6 @@
 import { generateStaticParamsFor, importPage } from 'nextra/pages'
 import { useMDXComponents as getMDXComponents } from '../../mdx-components'
+import { Landing } from '../landing'
 
 export const generateStaticParams = generateStaticParamsFor('mdxPath')
 
@@ -14,8 +15,10 @@ const Wrapper = getMDXComponents().wrapper
 export default async function Page(props) {
   const params = await props.params
   const { default: MDXContent, toc, metadata, sourceCode } = await importPage(params.mdxPath)
+  const isOverview = !params.mdxPath?.length
   return (
     <Wrapper toc={toc} metadata={metadata} sourceCode={sourceCode}>
+      {isOverview ? <Landing /> : null}
       <MDXContent {...props} params={params} />
     </Wrapper>
   )

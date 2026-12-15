@@ -24,7 +24,7 @@ Versions come from `version.json` through Nerdbank.GitVersioning. Release builds
 dotnet pack src/Squirrel.Core/Squirrel.Core.csproj -c Release -p:PublicRelease=true
 ```
 
-See [Versioning and releases](./versioning) for the preview, RC, stable, and
+See [Versioning and releases](/guide/versioning) for the preview, RC, stable, and
 GitHub Actions publication flow.
 
 ## Pull requests
