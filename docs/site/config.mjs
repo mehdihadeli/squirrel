@@ -35,6 +35,7 @@ export const pages = [
   { source: 'components/caching-azure-redis.md', title: 'Azure Redis caching' },
   { source: 'components/serialization.md', title: 'Serialization' },
   { source: 'components/wolverine.md', title: 'Wolverine' },
+  { source: 'components/wolverine-inmemory.md', title: 'Wolverine InMemory' },
   { source: 'components/persistence-efcore-postgres.md', title: 'EF Core PostgreSQL' },
   { source: 'components/persistence-efcore-azure-postgres.md', title: 'Azure PostgreSQL' },
   { source: 'components/persistence-efcore-azure-cosmosdb.md', title: 'Azure Cosmos DB' },

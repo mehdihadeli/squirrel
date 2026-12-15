@@ -1,6 +1,6 @@
 # Squirrel.Caching.AzureRedis
 
-Azure Redis connection and cache integration for Squirrel caching.
+Placeholder package. It is not implemented yet and contains no public API.
 
 ## Install
 
@@ -8,13 +8,13 @@ Azure Redis connection and cache integration for Squirrel caching.
 dotnet add package Squirrel.Caching.AzureRedis
 ```
 
-## Use it with
+## Use Redis instead
 
-Install this package together with `Squirrel.Caching`. Configure the Redis connection using the options expected by the package, then call the shared caching registration from `Squirrel.Caching`.
+Redis caching is provided by `Squirrel.Caching`. Register it with the name of the connection string that holds the Redis endpoint:
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
-builder.AddCustomCaching();
+builder.AddCustomCaching("redis");
 ```
 
-Keep provider-specific configuration in the service's configuration system so local development can use a local Redis instance and deployed environments can use Azure Managed Redis.
+The connection string can also be set with `CacheOptions__RedisDistributedCacheOptions__ConnectionString`. See [Caching](caching.md) for all options.
