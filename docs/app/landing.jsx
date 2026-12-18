@@ -88,7 +88,7 @@ export function Landing() {
               Browse packages
             </Link>
           </div>
-          <p className="sq-origin">Extracted from a production food-delivery microservices platform. Targets .NET 10.</p>
+          <p className="sq-origin">Extracted from a production food-delivery microservices platform.</p>
         </div>
       </section>
 
