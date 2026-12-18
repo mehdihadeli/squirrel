@@ -2,4 +2,12 @@ content/
 .next/
 out/
 public/_pagefind/
+public/llms.txt
+public/llms-full.txt
+public/sitemap.xml
+public/robots.txt
+public/index.md
+public/guide/
+public/tutorials/
+public/tutorials.md
 node_modules/

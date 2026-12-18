@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture - Squirrel docs mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f8f7;
+    --side: #f1f6f4;
+    --text: #172b29;
+    --muted: #526661;
+    --line: #d7e3df;
+    --accent: #006a60;
+    --accent-soft: #e3f2ed;
+    --note: #70419b;
+    --tip: #047857;
+    --info: #1d4ed8;
+    --warn: #b45309;
+    --code-bg: #282a36;
+    --code-line: #3b3d4f;
+    --font: "Instrument Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0b0714;
+    --surface: #140d24;
+    --side: #100a1e;
+    --text: #ece8f7;
+    --muted: #a59cbd;
+    --line: #2a1f44;
+    --accent: #a78bfa;
+    --accent-soft: #1f1536;
+    --note: #a78bfa;
+    --tip: #34d399;
+    --info: #60a5fa;
+    --warn: #fbbf24;
+    --code-bg: #282a36;
+    --code-line: #44475a;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); scroll-padding-top: 80px; }
+  body { font-family: var(--font); font-size: 16px; line-height: 1.65; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 10; min-height: 64px;
+    display: flex; align-items: center; gap: 16px; padding: 0 24px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 7px; background: var(--accent);
+    color: var(--bg); display: grid; place-items: center; font-size: 14px;
+  }
+  .search {
+    margin-left: auto; width: min(340px, 40vw); height: 36px; padding: 0 12px;
+    display: flex; align-items: center; gap: 8px; border: 1px solid var(--line);
+    border-radius: 8px; color: var(--muted); background: var(--surface); font-size: 14px;
+  }
+  .kbd {
+    margin-left: auto; font-family: var(--mono); font-size: 12px;
+    border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--muted);
+  }
+  .icon-btn {
+    height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .topbar-spacer { flex: 1; }
+  .mobile-menu { display: none; }
+  .skip-link { position: fixed; top: 8px; left: 8px; z-index: 20; padding: 8px 12px; background: var(--bg); transform: translateY(-150%); }
+  .skip-link:focus { transform: none; }
+
+  /* Layout */
+  .shell { display: grid; grid-template-columns: 250px minmax(0, 1fr) 210px; min-height: calc(100vh - 64px); }
+  .sidebar {
+    position: sticky; top: 64px; height: calc(100vh - 64px); overflow: auto;
+    padding: 24px 16px; background: var(--side); border-right: 1px solid var(--line);
+  }
+  .group { margin-bottom: 22px; }
+  .group h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px 10px; }
+  .group ul { list-style: none; margin: 0; padding: 0; }
+  .group li a {
+    display: block; padding: 6px 10px; border-radius: 6px; color: var(--text); font-size: 14.5px;
+  }
+  .group li a:hover { background: var(--accent-soft); text-decoration: none; }
+  .group li a[aria-current="page"] {
+    background: var(--accent-soft); color: var(--accent); font-weight: 600;
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  main { padding: 48px 48px 80px; min-width: 0; }
+  .article { max-width: 760px; margin-inline: auto; }
+  .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+  h1 { font-size: 42px; line-height: 1.15; letter-spacing: 0; margin: 0 0 14px; }
+  .lead { font-size: 18px; line-height: 1.6; max-width: 66ch; color: var(--muted); margin: 0 0 30px; }
+  h2 { font-size: 25px; letter-spacing: 0; margin: 48px 0 12px; scroll-margin-top: 80px; }
+  h3 { font-size: 18px; margin: 28px 0 8px; scroll-margin-top: 80px; }
+  p { margin: 0 0 16px; }
+  code {
+    font-family: var(--mono); font-size: 0.9em; padding: 1px 5px; border-radius: 5px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+
+  /* Callouts */
+  .callout {
+    display: grid; grid-template-columns: 22px 1fr; gap: 12px;
+    margin: 24px 0; padding: 16px 18px; border-radius: 7px;
+    border: 1px solid var(--line); border-left: 4px solid var(--c);
+    background: color-mix(in srgb, var(--c) 7%, var(--bg));
+  }
+  .callout .ico {
+    width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--c); color: var(--bg); font-size: 13px; font-weight: 700;
+  }
+  .callout strong { display: block; color: var(--c); margin-bottom: 2px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.note { --c: var(--note); }
+  .callout.tip { --c: var(--tip); }
+  .callout.info { --c: var(--info); }
+  .callout.warning { --c: var(--warn); }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin: 18px 0; }
+  .card {
+    display: block; padding: 16px; border: 1px solid var(--line); border-radius: 7px;
+    background: var(--surface); color: var(--text);
+  }
+  .card:hover { border-color: var(--accent); text-decoration: none; }
+  .card b { display: block; color: var(--accent); margin-bottom: 4px; font-size: 15.5px; }
+  .card span { font-size: 14.5px; color: var(--muted); }
+  .layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 24px 0; border-top: 1px solid var(--line); }
+  .layers .card { padding: 16px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+  .layers .card b { color: var(--text); }
+  .layers .card span { display: block; overflow-wrap: anywhere; }
+  .layers .card:hover b { color: var(--accent); }
+
+  /* Tabs */
+  .tabs { margin: 22px 0; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .tablist { display: flex; gap: 4px; padding: 6px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .tab {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px;
+    padding: 6px 12px; border-radius: 7px; cursor: pointer;
+  }
+  .tab[aria-selected="true"] { background: var(--bg); color: var(--accent); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+  .panel { padding: 0; }
+  .panel[hidden] { display: none; }
+  .panel .code { margin: 0; border: 0; border-radius: 0; }
+  .panel-text { padding: 14px 16px 0; color: var(--muted); font-size: 15px; }
+
+  /* Steps */
+  .steps { list-style: none; counter-reset: step; margin: 18px 0; padding: 0; }
+  .steps li {
+    counter-increment: step; position: relative; padding: 0 0 18px 44px;
+    border-left: 1px solid var(--line); margin-left: 14px;
+  }
+  .steps li:last-child { border-left-color: transparent; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: -15px; top: -2px; width: 28px; height: 28px;
+    border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--bg);
+    font-size: 13px; font-weight: 700;
+  }
+  .steps li h3 { margin: 2px 0 4px; font-size: 16px; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13.5px; }
+
+  /* Accordion */
+  details { border: 1px solid var(--line); border-radius: 7px; padding: 12px 16px; margin: 10px 0; background: var(--surface); }
+  details summary { cursor: pointer; font-weight: 600; color: var(--text); }
+  details[open] summary { margin-bottom: 8px; color: var(--accent); }
+
+  /* Code */
+  .code {
+    position: relative; margin: 20px 0; border-radius: 7px; overflow: hidden;
+    border: 1px solid var(--code-line); background: var(--code-bg);
+  }
+  .code-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px; background: color-mix(in srgb, var(--code-bg) 80%, #000);
+    border-bottom: 1px solid var(--code-line); font-family: var(--mono); font-size: 12.5px; color: #bd93f9;
+  }
+  .code-head span { color: #d6c6ee; }
+  .copy {
+    border: 1px solid var(--code-line); background: transparent; color: #f8f8f2;
+    font: inherit; font-size: 12px; padding: 2px 8px; border-radius: 6px; cursor: pointer;
+  }
+  .code pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; }
+  .code pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .shiki { background: var(--code-bg) !important; margin: 0; }
+
+  /* Right TOC */
+  .toc { position: sticky; top: 80px; align-self: start; padding: 40px 16px; font-size: 14px; }
+  .toc h2 { font-size: 13px; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: 4px 0 4px 12px; color: var(--muted); margin-left: -1px; }
+  .toc a:hover { color: var(--text); text-decoration: none; }
+  .toc a.active { color: var(--accent); border-left: 2px solid var(--accent); }
+
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 56px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .pager a { border: 1px solid var(--line); border-radius: 7px; padding: 12px 16px; flex: 1; min-width: 0; color: var(--text); background: var(--surface); }
+  .pager a span { display: block; font-size: 13px; color: var(--muted); }
+  .pager a:hover { border-color: var(--accent); text-decoration: none; }
+  .pager .next { text-align: right; margin-left: auto; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @media (max-width: 1180px) { .shell { grid-template-columns: 230px minmax(0, 1fr); } .toc { display: none; } }
+  @media (max-width: 800px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { display: none; position: fixed; z-index: 9; top: 64px; left: 0; width: min(300px, 100%); height: calc(100dvh - 64px); box-shadow: 12px 0 30px #0003; overscroll-behavior: contain; }
+    .sidebar.is-open { display: block; }
+    .mobile-menu { display: inline-flex; align-items: center; justify-content: center; }
+    main { padding: 28px 20px 60px; }
+    h1 { font-size: 32px; }
+    .search { display: none; }
+  }
+  @media (max-width: 480px) { .layers { grid-template-columns: minmax(0, 1fr); } .topbar { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn mobile-menu" id="menu" type="button" aria-controls="docs-nav" aria-expanded="false">Menu</button>
+  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">S</span>Squirrel</a>
+  <span class="topbar-spacer"></span>
+  <button class="icon-btn" id="theme" type="button" aria-label="Switch color theme">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="docs-nav" aria-label="Documentation">
+    <div class="group">
+      <h2>Get started</h2>
+      <ul>
+        <li><a href="#">Overview</a></li>
+        <li><a href="#">Quickstart</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h2>Guide</h2>
+      <ul>
+        <li><a href="#" aria-current="page">Architecture</a></li>
+        <li><a href="#">Configuration</a></li>
+        <li><a href="#">Development</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Versioning</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="#">Events and messaging</a></li>
+        <li><a href="#">Observability</a></li>
+        <li><a href="#">Modular composition</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h2>Tutorials</h2>
+      <ul>
+        <li><a href="#">First service</a></li>
+        <li><a href="#">Query caching</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="content">
+    <article class="article">
+      <div class="crumbs">Guide / Architecture</div>
+      <h1>Architecture</h1>
+      <p class="lead">How the Squirrel libraries are layered, how a request flows through buses, behaviors and persistence, and how to compose modules into a service.</p>
+
+      <div class="callout info">
+        <span class="ico" aria-hidden="true">i</span>
+        <div>
+          <strong>Pick only the packages you need</strong>
+          <p>Each adapter is a separate package. Nothing is pulled in unless your service references it.</p>
+        </div>
+      </div>
+
+      <h2 id="layers">Layers</h2>
+      <p>Lower layers, abstractions and core, know nothing about infrastructure. Adapters plug databases, brokers and caches into those contracts.</p>
+
+      <div class="layers">
+        <a class="card" href="#"><b>Contracts</b><span>Squirrel.Abstractions. Interfaces for commands, queries, events and persistence.</span></a>
+        <a class="card" href="#"><b>Core</b><span>Squirrel.Core. Command and query buses, domain model, event publishing.</span></a>
+        <a class="card" href="#"><b>Platform</b><span>Web, Security, OpenApi and Validation for HTTP concerns.</span></a>
+        <a class="card" href="#"><b>Persistence</b><span>One adapter per store: EF Core, Mongo, Marten, EventStoreDB.</span></a>
+        <a class="card" href="#"><b>Messaging</b><span>Wolverine adapters for integration events and the outbox.</span></a>
+        <a class="card" href="#"><b>Operations</b><span>OpenTelemetry, health checks, resiliency, caching, serialization.</span></a>
+      </div>
+
+      <h2 id="registration-model">Registration model</h2>
+      <p>Every package exposes extension methods on <code>IHostApplicationBuilder</code> that follow the same shape:</p>
+
+      <ol class="steps">
+        <li>
+          <h3>Register with AddXxx</h3>
+          <p>Bound to a configuration section named after its options type.</p>
+        </li>
+        <li>
+          <h3>Map with UseXxx or MapXxx</h3>
+          <p>Optional, for middleware and endpoints on <code>WebApplication</code>.</p>
+        </li>
+        <li>
+          <h3>Let your own registrations win</h3>
+          <p>Packages use <code>TryAdd</code> wherever it is safe.</p>
+        </li>
+      </ol>
+
+      <div class="tabs" data-tabs>
+        <div class="tablist" role="tablist" aria-label="Install method">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="tab-cli" id="t-cli" type="button">.NET CLI</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="tab-xml" id="t-xml" type="button" tabindex="-1">PackageReference</button>
+        </div>
+        <div class="panel" role="tabpanel" id="tab-cli" aria-labelledby="t-cli">
+          <div class="panel-text">Add the packages your service uses.</div>
+<div class="code"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre class="shiki dracula" style="background-color:#282A36;color:#F8F8F2" tabindex="0"><code><span class="line"><span style="color:#50FA7B">dotnet</span><span style="color:#F1FA8C"> add</span><span style="color:#F1FA8C"> package</span><span style="color:#F1FA8C"> Squirrel.Core</span></span>
+<span class="line"><span style="color:#50FA7B">dotnet</span><span style="color:#F1FA8C"> add</span><span style="color:#F1FA8C"> package</span><span style="color:#F1FA8C"> Squirrel.Web</span></span>
+<span class="line"><span style="color:#50FA7B">dotnet</span><span style="color:#F1FA8C"> add</span><span style="color:#F1FA8C"> package</span><span style="color:#F1FA8C"> Squirrel.Persistence.EfCore.Postgres</span></span></code></pre></div>
+        </div>
+        <div class="panel" role="tabpanel" id="tab-xml" aria-labelledby="t-xml" hidden>
+          <div class="panel-text">Pin versions in Directory.Packages.props when using central management.</div>
+<div class="code"><div class="code-head"><span>csproj</span><button class="copy" type="button">Copy</button></div><pre class="shiki dracula" style="background-color:#282A36;color:#F8F8F2" tabindex="0"><code><span class="line"><span style="color:#F8F8F2">&#x3C;</span><span style="color:#FF79C6">ItemGroup</span><span style="color:#F8F8F2">></span></span>
+<span class="line"><span style="color:#F8F8F2">  &#x3C;</span><span style="color:#FF79C6">PackageReference</span><span style="color:#50FA7B;font-style:italic"> Include</span><span style="color:#F8F8F2">=</span><span style="color:#E9F284">"</span><span style="color:#F1FA8C">Squirrel.Core</span><span style="color:#E9F284">"</span><span style="color:#F8F8F2"> /></span></span>
+<span class="line"><span style="color:#F8F8F2">  &#x3C;</span><span style="color:#FF79C6">PackageReference</span><span style="color:#50FA7B;font-style:italic"> Include</span><span style="color:#F8F8F2">=</span><span style="color:#E9F284">"</span><span style="color:#F1FA8C">Squirrel.Web</span><span style="color:#E9F284">"</span><span style="color:#F8F8F2"> /></span></span>
+<span class="line"><span style="color:#F8F8F2">  &#x3C;</span><span style="color:#FF79C6">PackageReference</span><span style="color:#50FA7B;font-style:italic"> Include</span><span style="color:#F8F8F2">=</span><span style="color:#E9F284">"</span><span style="color:#F1FA8C">Squirrel.Persistence.EfCore.Postgres</span><span style="color:#E9F284">"</span><span style="color:#F8F8F2"> /></span></span>
+<span class="line"><span style="color:#F8F8F2">&#x3C;/</span><span style="color:#FF79C6">ItemGroup</span><span style="color:#F8F8F2">></span></span></code></pre></div>
+        </div>
+      </div>
+
+      <h3>Minimal host</h3>
+      <p>A typical service wires core, resiliency, telemetry and health checks before <code>Build()</code>.</p>
+
+<div class="code"><div class="code-head"><span>Program.cs</span><button class="copy" type="button">Copy</button></div><pre class="shiki dracula" style="background-color:#282A36;color:#F8F8F2" tabindex="0"><code><span class="line"><span style="color:#FF79C6">var</span><span style="color:#F8F8F2"> builder </span><span style="color:#FF79C6">=</span><span style="color:#F8F8F2"> WebApplication.</span><span style="color:#50FA7B">CreateBuilder</span><span style="color:#F8F8F2">(args);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F8F8F2">builder.Services.</span><span style="color:#50FA7B">AddMediator</span><span style="color:#F8F8F2">(</span><span style="color:#6272A4">/* behaviors */</span><span style="color:#F8F8F2">);</span></span>
+<span class="line"><span style="color:#F8F8F2">builder.</span><span style="color:#50FA7B">AddCoreServices</span><span style="color:#F8F8F2">();</span></span>
+<span class="line"><span style="color:#F8F8F2">builder.</span><span style="color:#50FA7B">AddCustomResiliency</span><span style="color:#F8F8F2">();</span></span>
+<span class="line"><span style="color:#F8F8F2">builder.</span><span style="color:#50FA7B">AddDefaultOpenTelemetry</span><span style="color:#F8F8F2">();</span></span>
+<span class="line"><span style="color:#F8F8F2">builder.</span><span style="color:#50FA7B">AddDefaultHealthChecks</span><span style="color:#F8F8F2">();</span></span>
+<span class="line"><span style="color:#F8F8F2">builder.</span><span style="color:#50FA7B">AddCustomProblemDetails</span><span style="color:#F8F8F2">([</span><span style="color:#FF79C6">typeof</span><span style="color:#F8F8F2">(</span><span style="color:#8BE9FD;font-style:italic">Program</span><span style="color:#F8F8F2">).Assembly]);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF79C6">var</span><span style="color:#F8F8F2"> app </span><span style="color:#FF79C6">=</span><span style="color:#F8F8F2"> builder.</span><span style="color:#50FA7B">Build</span><span style="color:#F8F8F2">();</span></span>
+<span class="line"><span style="color:#F8F8F2">app.</span><span style="color:#50FA7B">UseExceptionHandler</span><span style="color:#F8F8F2">();</span></span>
+<span class="line"><span style="color:#F8F8F2">app.</span><span style="color:#50FA7B">MapDefaultHealthChecks</span><span style="color:#F8F8F2">();</span></span>
+<span class="line"><span style="color:#F8F8F2">app.</span><span style="color:#50FA7B">Run</span><span style="color:#F8F8F2">();</span></span></code></pre></div>
+
+      <div class="callout tip">
+        <span class="ico" aria-hidden="true">+</span>
+        <div>
+          <strong>Use the same order everywhere</strong>
+          <p>Register services first, then middleware and endpoints. Mixing the order makes the app harder to read.</p>
+        </div>
+      </div>
+
+      <div class="callout note">
+        <span class="ico" aria-hidden="true">n</span>
+        <div>
+          <strong>Layers do not reference infrastructure</strong>
+          <p>Your domain code depends on the abstractions only. Swap a persistence adapter without changing handlers.</p>
+        </div>
+      </div>
+
+      <div class="callout warning">
+        <span class="ico" aria-hidden="true">!</span>
+        <div>
+          <strong>Register before Build</strong>
+          <p>Calling an <code>AddXxx</code> method after <code>builder.Build()</code> has no effect on the running app.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>Do I need every package?</summary>
+        <p>No. Start with Abstractions and Core, then add a platform, persistence or messaging adapter when the service needs it.</p>
+      </details>
+
+      <h2 id="next-steps">Next steps</h2>
+      <div class="cards">
+        <a class="card" href="#"><b>Configuration</b><span>How options bind from appsettings sections.</span></a>
+        <a class="card" href="#"><b>Modular composition</b><span>Split a service into modules.</span></a>
+        <a class="card" href="#"><b>Observability</b><span>Tracing, metrics and logs with OpenTelemetry.</span></a>
+      </div>
+
+      <nav class="pager" aria-label="Pagination">
+        <a href="#"><span>Previous</span>Quickstart</a>
+        <a class="next" href="#"><span>Next</span>Configuration</a>
+      </nav>
+    </article>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol>
+      <li><a class="active" href="#layers">Layers</a></li>
+      <li><a href="#registration-model">Registration model</a></li>
+      <li><a href="#next-steps">Next steps</a></li>
+    </ol>
+  </aside>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var saved = localStorage.getItem("sq-mock-theme");
+    var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "dark" : "light";
+    var themeBtn = document.getElementById("theme");
+    themeBtn.textContent = dark ? "Light" : "Dark";
+    themeBtn.addEventListener("click", function () {
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      localStorage.setItem("sq-mock-theme", next);
+      themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+    });
+
+    var menu = document.getElementById("menu");
+    var nav = document.getElementById("docs-nav");
+    menu.addEventListener("click", function () {
+      var open = menu.getAttribute("aria-expanded") !== "true";
+      menu.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        menu.click();
+        menu.focus();
+      }
+    });
+
+    document.querySelectorAll("[data-tabs]").forEach(function (group) {
+      var tabs = group.querySelectorAll(".tab");
+      function selectTab(tab) {
+        tabs.forEach(function (item) {
+          item.setAttribute("aria-selected", String(item === tab));
+          item.tabIndex = item === tab ? 0 : -1;
+        });
+        group.querySelectorAll(".panel").forEach(function (panel) { panel.hidden = true; });
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = false;
+      }
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () { selectTab(tab); });
+        tab.addEventListener("keydown", function (event) {
+          var index = Array.prototype.indexOf.call(tabs, tab);
+          if (event.key === "ArrowRight") index = (index + 1) % tabs.length;
+          else if (event.key === "ArrowLeft") index = (index + tabs.length - 1) % tabs.length;
+          else if (event.key === "Home") index = 0;
+          else if (event.key === "End") index = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          selectTab(tabs[index]);
+          tabs[index].focus();
+        });
+      });
+    });
+
+    document.querySelectorAll(".copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.closest(".code").querySelector("pre").innerText;
+        if (!navigator.clipboard) {
+          btn.textContent = "Copy unavailable";
+          return;
+        }
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1200);
+        }).catch(function () { btn.textContent = "Copy failed"; });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -46,6 +46,14 @@ jobs:
         working-directory: docs
         run: npm run build
 
+      - name: Verify AI-readable assets
+        working-directory: docs
+        run: |
+          test -s out/llms.txt
+          test -s out/llms-full.txt
+          test -s out/sitemap.xml
+          test -s out/index.md
+          grep -q '^# ' out/llms.txt
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

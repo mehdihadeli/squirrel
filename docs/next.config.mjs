@@ -19,6 +19,12 @@ const nextConfig = {
   ...(basePath ? { basePath } : {})
 }
 
-const withNextra = nextra({})
+const withNextra = nextra({
+  mdxOptions: {
+    rehypePrettyCodeOptions: {
+      theme: { light: 'dracula', dark: 'dracula' }
+    }
+  }
+})
 
 export default withNextra(nextConfig)
